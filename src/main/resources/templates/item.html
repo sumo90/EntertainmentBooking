@@ -1,0 +1,25 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <title th:text="${item.title}">Item</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+  <a href="/">← Back</a>
+  <h1 th:text="${item.title}">Title</h1>
+  <p th:text="${item.description}">Desc</p>
+  <p>Type: <span th:text="${item.type}"></span></p>
+  <p>Price: ₹<span th:text="${item.price}"></span></p>
+  <p>Available Seats: <span th:text="${item.availableSeats}"></span></p>
+
+  <div th:if="${error}" class="error" th:text="${error}"></div>
+
+  <form th:action="@{'/item/' + ${item.id} + '/book'}" th:object="${booking}" method="post">
+    <label>Name: <input type="text" th:field="*{customerName}" required></label><br>
+    <label>Email: <input type="email" th:field="*{customerEmail}" required></label><br>
+    <label>Seats: <input type="number" th:field="*{seatsBooked}" min="1" value="1"></label><br>
+    <button type="submit">Book</button>
+  </form>
+</body>
+</html>

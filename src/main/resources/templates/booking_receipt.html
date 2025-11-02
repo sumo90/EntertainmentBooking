@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Booking Receipt</title>
+</head>
+<body>
+<h1>Booking Successful!</h1>
+<p><b>Customer:</b> <span th:text="${booking.customerName}"></span></p>
+<p><b>Email:</b> <span th:text="${booking.customerEmail}"></span></p>
+<p><b>Show:</b> <span th:text="${booking.entertainment.title}"></span></p>
+<p><b>Seats:</b> <span th:text="${booking.seatsBooked}"></span></p>
+<p><b>Booked At:</b> <span th:text="${booking.bookedAt}"></span></p>
+
+<a href="/mybookings">View My Bookings</a>
+</body>
+</html>
